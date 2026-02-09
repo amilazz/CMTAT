@@ -34,7 +34,7 @@ abstract contract EnforcementModule is
     //////////////////////////////////////////////////////////////*/
     /* ============ State restricted functions ============ */
     /**
-    * @inheritdoc IERC3643Enforcement
+    * @notice Sets the frozen status of a specific account.
     * @custom:access-control
     * - the caller must have the `ENFORCER_ROLE`.
     */
@@ -61,7 +61,7 @@ abstract contract EnforcementModule is
     }
 
     /**
-    * @inheritdoc IERC3643Enforcement
+    * @notice Sets the frozen status for multiple accounts.
     * @custom:access-control
     * - the caller must have the `ENFORCER_ROLE`.
     */

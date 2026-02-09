@@ -3,7 +3,7 @@
 pragma solidity ^0.8.20;
 
 /* ==== OpenZeppelin === */
-import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
+import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {ContextUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol";
 import { IERC165 } from "@openzeppelin/contracts/interfaces/IERC165.sol";
 /* ==== Wrapper === */
@@ -199,7 +199,7 @@ abstract contract CMTATBaseCore is
     //////////////////////////////////////////////////////////////*/
 
     /**
-    * @inheritdoc IBurnMintERC20
+    * @notice Burns tokens from one account and mints tokens to another.
     * @dev 
     * - The access control is managed by the functions burn (ERC20BurnModule) and mint (ERC20MintModule)
     * - Input validation is also managed by the functions burn and mint
@@ -213,7 +213,7 @@ abstract contract CMTATBaseCore is
     }
 
     /**
-    * @inheritdoc IForcedBurnERC20
+    * @notice Burns tokens from a frozen account without allowance.
     * @custom:access-control
     * - The caller must have the `DEFAULT_ADMIN_ROLE`.
     */

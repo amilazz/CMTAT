@@ -36,7 +36,7 @@
     "test:proxy": "npx hardhat test test/proxy/general/factory/Beacon.test.js test/proxy/general/factory/Transparent.test.js test/proxy/general/factory/TransparentSalt.test.js test/proxy/general/Proxy.test.js test/proxy/general/UpgradeProxy.test.js test/proxy/general/UpgradeProxyUUPS.test.js",
     "test:deployment": "npx hardhat test test/deployment/deployment.test.js test/deployment/ERC1363/deploymentERC1363Proxy.test.js test/deployment/deploymentERC1363ProxyValidation.test.js test/deployment/ERC1363/deploymentERC1363Standalone.test.js",
     "test:deployment-light": "npx hardhat test test/deployment/light/deploymentStandaloneLight.test.js test/deployment/light/deploymentUpgradeableLight.test.js",
-    "test:deployment-erc721": "npx hardhat test test/deployment/erc721mock.test.js",
+    "test:deployment-erc721": "npx hardhat test test/deployment/erc721mock.test.js test/deployment/erc721cmtat.test.js",
     "test:deployment-uups": "npx hardhat test test/deployment/deploymentUpgradeableUUPS.test.js",
     "test:deployment-uups-manual": "npx hardhat test test/deployment/deploymentUpgradeableUUPSManual.test.js",
     "test:deployment-debt": "npx hardhat test test/deployment/debt/deploymentStandaloneDebt.test.js test/deployment/debt/deploymentUpgradeableDebt.test.js",
@@ -88,6 +88,7 @@
     "solc": "^0.8.19",
     "solidity-code-metrics": "^0.0.25",
     "solidity-coverage": "^0.8.14",
+    "solidity-docgen": "^0.6.0-beta.36",
     "surya": "^0.4.11"
   },
   "dependencies": {

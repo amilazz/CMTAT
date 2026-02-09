@@ -51,7 +51,7 @@ abstract contract PauseModule is PausableUpgradeable, IERC3643Pause, IERC7551Pau
     //////////////////////////////////////////////////////////////*/
     /* ============ State restricted functions ============ */
     /**
-     * @inheritdoc IERC3643Pause
+     * @notice Pauses the contract.
      * @custom:access-control
      * - the caller must have the `PAUSER_ROLE`.
      */
@@ -60,7 +60,7 @@ abstract contract PauseModule is PausableUpgradeable, IERC3643Pause, IERC7551Pau
     }
 
     /**
-     * @inheritdoc IERC3643Pause
+     * @notice Unpauses the contract when it is not deactivated.
      * @custom:access-control
      * - the caller must have the `PAUSER_ROLE`.
      */
@@ -71,7 +71,7 @@ abstract contract PauseModule is PausableUpgradeable, IERC3643Pause, IERC7551Pau
     }
 
     /**
-    * @inheritdoc ICMTATDeactivate
+    * @notice Permanently deactivates the contract while paused.
     * @custom:access-control
     * - the caller must have the `DEFAULT_ADMIN_ROLE`.
     * @custom:devimpl

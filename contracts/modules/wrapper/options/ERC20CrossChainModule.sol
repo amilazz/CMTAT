@@ -50,7 +50,7 @@ abstract contract ERC20CrossChainModule is ERC20MintModule, ERC20BurnModule, ERC
     //////////////////////////////////////////////////////////////*/
 
     /**
-    * @inheritdoc IERC7802
+    * @notice Mints tokens for cross-chain bridges.
     * @dev
     * Don't emit the same event as configured in the ERC20MintModule
     * @custom:access-control
@@ -62,7 +62,7 @@ abstract contract ERC20CrossChainModule is ERC20MintModule, ERC20BurnModule, ERC
     }
 
     /**
-    * @inheritdoc IERC7802
+    * @notice Burns tokens for cross-chain bridges.
     * @dev
     * Don't emit the same event as configured in the ERC20BurnModule
     * Don't require allowance to follow Optimism Superchain ERC20 and OpenZeppelin implementation
@@ -75,7 +75,7 @@ abstract contract ERC20CrossChainModule is ERC20MintModule, ERC20BurnModule, ERC
     }
 
     /**
-     * @inheritdoc IBurnFromERC20
+     * @notice Burns tokens from an account using allowance.
      * @custom:access-control
      * - Protected by the modifier onlyBurnerFrom.
      */
@@ -87,7 +87,7 @@ abstract contract ERC20CrossChainModule is ERC20MintModule, ERC20BurnModule, ERC
     }
 
     /**
-    * @inheritdoc IBurnFromERC20
+    * @notice Burns tokens from the caller without allowance.
     * @custom:access-control
     * - Protected by the modifier onlyBurnerFrom
     */

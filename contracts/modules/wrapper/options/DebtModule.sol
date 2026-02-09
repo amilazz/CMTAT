@@ -38,8 +38,8 @@ abstract contract DebtModule is IDebtModule {
     //////////////////////////////////////////////////////////////*/  
     /* ============ State functions ============ */
     /**
+    * @notice Updates the credit events metadata.
     * @dev The values of all attributes will be changed even if the new values are the same as the current ones
-    * @inheritdoc IDebtModule
     * @custom:access-control
     * - the caller must have the `DEBT_ROLE`.
     */
@@ -52,7 +52,7 @@ abstract contract DebtModule is IDebtModule {
     }  
 
     /**
-    * @inheritdoc IDebtModule
+    * @notice Updates the debt information.
     * @custom:access-control
     * - the caller must have the `DEBT_ROLE`.
     */
@@ -65,7 +65,7 @@ abstract contract DebtModule is IDebtModule {
     }
 
     /**
-    * @inheritdoc IDebtModule
+    * @notice Updates the debt instrument details.
     * @custom:access-control
     * - the caller must have the `DEBT_ROLE`.
     */

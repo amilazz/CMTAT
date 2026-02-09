@@ -24,6 +24,15 @@ interface ICMTATConstructor {
         // number of decimals of the token, must be 0 to be compliant with Swiss law as per CMTAT specifications (non-zero decimal number may be needed for other use cases)
         uint8 decimalsIrrevocable;
     }
+    /// @notice ERC-721 attributes used during deployment/initialization.
+    struct ERC721Attributes {
+        /// @notice Token name.
+        string name;
+        /// @notice Token symbol.
+        string symbol;
+        /// @notice Initial tokenId for auto-minting.
+        uint256 startTokenId;
+    }
     struct ExtraInformationAttributes {
         // ISIN or other identifier
         string tokenId;

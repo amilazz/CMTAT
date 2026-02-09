@@ -24,9 +24,8 @@ abstract contract ERC7551Module is ExtraInformationModule, IERC7551Document {
     /* ============ State Restricted Functions ============ */
 
     /** 
-    *   
+    * @notice Updates the metadata field.
     * @dev The metadata will be changed even if the new value is the same as the current one
-    * @inheritdoc IERC7551Document
     * @custom:access-control
     * - the caller must have the `EXTRA_INFORMATION_ROLE`.
     */
@@ -38,7 +37,7 @@ abstract contract ERC7551Module is ExtraInformationModule, IERC7551Document {
     }
 
     /**
-    *  @inheritdoc IERC7551Document
+    * @notice Updates the terms document hash and URI.
     * @custom:access-control
     * - the caller must have the `EXTRA_INFORMATION_ROLE`.
     */

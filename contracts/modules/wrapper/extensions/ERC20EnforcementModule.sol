@@ -54,8 +54,7 @@ abstract contract ERC20EnforcementModule is ERC20EnforcementModuleInternal, IERC
 
     /* ============  ERC-20 Enforcement ============ */
     /**
-    *
-    * @inheritdoc IERC7551ERC20Enforcement
+    * @notice Forces a transfer without allowance checks using the IERC7551 interface.
     * @custom:access-control
     * - the caller must have the `DEFAULT_ADMIN_ROLE`.
     */
@@ -66,8 +65,7 @@ abstract contract ERC20EnforcementModule is ERC20EnforcementModuleInternal, IERC
     }
 
     /**
-    *
-    * @inheritdoc IERC3643ERC20Enforcement
+    * @notice Forces a transfer without allowance checks using the IERC3643 interface.
     * @custom:access-control
     * - the caller must have the `DEFAULT_ADMIN_ROLE`.
     */
@@ -78,8 +76,7 @@ abstract contract ERC20EnforcementModule is ERC20EnforcementModuleInternal, IERC
     }
 
     /**
-    *
-    * @inheritdoc IERC3643ERC20Enforcement
+    * @notice Freezes a portion of tokens for an account using the IERC3643 interface.
     * @custom:access-control
     * - the caller must have the `ERC20ENFORCER_ROLE`.
     */
@@ -89,8 +86,7 @@ abstract contract ERC20EnforcementModule is ERC20EnforcementModuleInternal, IERC
     }
 
     /**
-    *
-    * @inheritdoc IERC3643ERC20Enforcement
+    * @notice Unfreezes a portion of tokens for an account using the IERC3643 interface.
     * @custom:access-control
     * - the caller must have the `ERC20ENFORCER_ROLE`.
     */
@@ -100,8 +96,7 @@ abstract contract ERC20EnforcementModule is ERC20EnforcementModuleInternal, IERC
     }
 
     /**
-    *
-    * @inheritdoc IERC7551ERC20Enforcement
+    * @notice Freezes a portion of tokens for an account using the IERC7551 interface.
     * @custom:access-control
     * - the caller must have the `ERC20ENFORCER_ROLE`.
     */
@@ -111,8 +106,7 @@ abstract contract ERC20EnforcementModule is ERC20EnforcementModuleInternal, IERC
     }
 
     /**
-    *
-    * @inheritdoc IERC7551ERC20Enforcement
+    * @notice Unfreezes a portion of tokens for an account using the IERC7551 interface.
     * @custom:access-control
     * - the caller must have the `ERC20ENFORCER_ROLE`.
     */

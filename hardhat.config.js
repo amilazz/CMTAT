@@ -4,6 +4,7 @@ require('solidity-coverage')
 require("hardhat-gas-reporter");
 require("hardhat-contract-sizer");
 require("@nomicfoundation/hardhat-chai-matchers")
+require('solidity-docgen')
 module.exports = {
   solidity: {
     version: '0.8.30',
@@ -21,5 +22,9 @@ module.exports = {
     runOnCompile: true,
     strict: true,
     //only: [':ERC20$'],
+  },
+  docgen: {
+    outputDir: 'doc/solidity-docgen',
+    pages: 'files'
   }
 }

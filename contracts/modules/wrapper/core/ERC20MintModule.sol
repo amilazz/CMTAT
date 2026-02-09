@@ -33,7 +33,7 @@ abstract contract ERC20MintModule is  ERC20MintModuleInternal, IERC3643Mint, IER
                             PUBLIC/EXTERNAL FUNCTIONS
     //////////////////////////////////////////////////////////////*/
     /**
-     * @inheritdoc IERC5679Mint
+     * @notice Mints tokens using the IERC5679 interface.
      * @custom:devimpl
      * Requirements:
      * - `account` cannot be the zero address (check made by _mint).
@@ -45,7 +45,7 @@ abstract contract ERC20MintModule is  ERC20MintModuleInternal, IERC3643Mint, IER
     }
 
     /**
-     * @inheritdoc IERC3643Mint
+     * @notice Mints tokens using the IERC3643 interface.
      * @dev
 
      * Emits a {Mint} event.
@@ -61,8 +61,7 @@ abstract contract ERC20MintModule is  ERC20MintModuleInternal, IERC3643Mint, IER
     }
 
     /**
-     *
-     * @inheritdoc IERC3643Mint
+     * @notice Mints tokens to multiple accounts.
      * @custom:devimpl
      * Requirement 
      * - `accounts` cannot contain a zero address (check made by _mint).
@@ -78,7 +77,7 @@ abstract contract ERC20MintModule is  ERC20MintModuleInternal, IERC3643Mint, IER
     }
     
     /**
-     * @inheritdoc IERC3643BatchTransfer
+     * @notice Transfers tokens to multiple recipients.
      * @custom:access-control
      * - the caller must have the `MINTER_ROLE`.
      */

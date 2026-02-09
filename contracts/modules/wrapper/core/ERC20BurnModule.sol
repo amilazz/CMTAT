@@ -32,8 +32,8 @@ abstract contract ERC20BurnModule is ERC20BurnModuleInternal, IBurnBatchERC20, I
     //////////////////////////////////////////////////////////////*/
 
     /**
+     * @notice Burns tokens using the IERC7551 interface.
      * @dev
-     * @inheritdoc IERC7551Burn
      * @custom:access-control
      * - the caller must have the `BURNER_ROLE`.
      */
@@ -46,7 +46,7 @@ abstract contract ERC20BurnModule is ERC20BurnModuleInternal, IBurnBatchERC20, I
     }
 
     /**
-     * @inheritdoc IERC3643Burn
+     * @notice Burns tokens using the IERC3643 interface.
      * @custom:access-control
      * - the caller must have the `BURNER_ROLE`.
      */
@@ -58,8 +58,7 @@ abstract contract ERC20BurnModule is ERC20BurnModuleInternal, IBurnBatchERC20, I
     }
 
     /**
-     *
-     * @inheritdoc IBurnBatchERC20
+     * @notice Burns tokens from multiple accounts.
      * @custom:access-control
      * - the caller must have the `BURNER_ROLE`.
      */
@@ -73,8 +72,7 @@ abstract contract ERC20BurnModule is ERC20BurnModuleInternal, IBurnBatchERC20, I
     }
 
     /**
-     *
-     * @inheritdoc IERC3643Burn
+     * @notice Burns tokens from multiple accounts using the IERC3643 interface.
      * @custom:access-control
      * - the caller must have the `BURNER_ROLE`.
      */

@@ -3,7 +3,7 @@
 pragma solidity ^0.8.20;
 
 /* ==== OpenZeppelin === */
-import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
+import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {ContextUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol";
 /* ==== controllers === */
 import {ValidationModule} from "./wrapper/controllers/ValidationModule.sol";
@@ -58,6 +58,21 @@ abstract contract CMTATBaseGeneric is
 
         /* Wrapper modules */
         __CMTAT_modules_init_unchained(admin, extraInformationAttributes_, documentEngine_ );
+    }
+
+    /**
+     * @notice Initializes the CMTAT base generic module.
+     * @dev Wrapper to satisfy upgradeable initializer ordering checks.
+     * @param admin Address of the admin of contract (access control).
+     * @param extraInformationAttributes_ TokenId, terms, information metadata.
+     * @param documentEngine_ External document engine (IERC1643).
+     */
+    function __CMTATBaseGeneric_init(
+        address admin,
+        ICMTATConstructor.ExtraInformationAttributes memory extraInformationAttributes_,
+        IERC1643 documentEngine_
+    ) internal onlyInitializing {
+        __CMTAT_init(admin, extraInformationAttributes_, documentEngine_);
     }
 
     /*
