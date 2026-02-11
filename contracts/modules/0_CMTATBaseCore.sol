@@ -20,6 +20,7 @@ import {ValidationModule, ValidationModuleCore} from "./wrapper/core/ValidationM
 
 // Security
 import {AccessControlModule, AccessControlUpgradeable} from "./wrapper/security/AccessControlModule.sol";
+import {AdminTimelockModule} from "./wrapper/security/AdminTimelockModule.sol";
 
 /* ==== Interface and other library === */
 import {ICMTATConstructor} from "../interfaces/technical/ICMTATConstructor.sol";
@@ -42,6 +43,7 @@ abstract contract CMTATBaseCore is
     ERC20BurnModule,
     ValidationModuleCore,
     ERC20BaseModule,
+    AdminTimelockModule,
     AccessControlModule,
     IForcedBurnERC20,
     IBurnMintERC20,
@@ -253,16 +255,27 @@ abstract contract CMTATBaseCore is
     }
 
     /* ==== Access Control ==== */
-    function _authorizeForcedBurn() internal virtual onlyRole(DEFAULT_ADMIN_ROLE){}
+    function _authorizeForcedBurn() internal virtual onlyRole(DEFAULT_ADMIN_ROLE){
+        _enforceAdminTimelock();
+    }
 
     function _authorizeMint() internal virtual override(ERC20MintModule) onlyRole(MINTER_ROLE){}
 
     function _authorizeBurn() internal virtual override(ERC20BurnModule) onlyRole(BURNER_ROLE){}
 
-    function _authorizePause() internal virtual override(PauseModule) onlyRole(PAUSER_ROLE){}
-    function _authorizeDeactivate() internal virtual override(PauseModule) onlyRole(DEFAULT_ADMIN_ROLE){}
+    function _authorizePause() internal virtual override(PauseModule) onlyRole(PAUSER_ROLE){
+        _enforceAdminTimelock();
+    }
+    function _authorizeDeactivate() internal virtual override(PauseModule) onlyRole(DEFAULT_ADMIN_ROLE){
+        _enforceAdminTimelock();
+    }
 
-    function _authorizeFreeze() internal virtual override(EnforcementModule) onlyRole(ENFORCER_ROLE){}
+    function _authorizeFreeze() internal virtual override(EnforcementModule) onlyRole(ENFORCER_ROLE){
+        _enforceAdminTimelock();
+    }
 
-    function _authorizeERC20AttributeManagement() internal virtual override(ERC20BaseModule) onlyRole(DEFAULT_ADMIN_ROLE){}
+    function _authorizeERC20AttributeManagement() internal virtual override(ERC20BaseModule) onlyRole(DEFAULT_ADMIN_ROLE){
+        _enforceAdminTimelock();
+    }
+
 }

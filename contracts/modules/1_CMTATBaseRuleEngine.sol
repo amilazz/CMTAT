@@ -153,12 +153,20 @@ abstract contract CMTATBaseRuleEngine is
                             INTERNAL/PRIVATE FUNCTIONS
     //////////////////////////////////////////////////////////////*/
     /* ==== Access Control ==== */
-    function _authorizePause() internal virtual override(PauseModule) onlyRole(PAUSER_ROLE){}
-    function _authorizeDeactivate() internal virtual override(PauseModule) onlyRole(DEFAULT_ADMIN_ROLE){}
+    function _authorizePause() internal virtual override(PauseModule) onlyRole(PAUSER_ROLE){
+        _enforceAdminTimelock();
+    }
+    function _authorizeDeactivate() internal virtual override(PauseModule) onlyRole(DEFAULT_ADMIN_ROLE){
+        _enforceAdminTimelock();
+    }
 
-    function _authorizeFreeze() internal virtual override(EnforcementModule) onlyRole(ENFORCER_ROLE){}
+    function _authorizeFreeze() internal virtual override(EnforcementModule) onlyRole(ENFORCER_ROLE){
+        _enforceAdminTimelock();
+    }
 
-    function _authorizeRuleEngineManagement() internal virtual override(ValidationModuleRuleEngine) onlyRole(DEFAULT_ADMIN_ROLE){}
+    function _authorizeRuleEngineManagement() internal virtual override(ValidationModuleRuleEngine) onlyRole(DEFAULT_ADMIN_ROLE){
+        _enforceAdminTimelock();
+    }
 
     /* ==== Transfer/mint/burn restriction ==== */
     function _checkTransferred(address spender, address from, address to, uint256 value) internal virtual override(CMTATBaseCommon) {

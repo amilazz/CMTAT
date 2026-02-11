@@ -1,0 +1,439 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "DebtEngineModule",
+  "sourceName": "contracts/modules/wrapper/options/DebtEngineModule.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "CMTAT_DebtEngineModule_SameValue",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "CreditEventsLogEvent",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "contract IDebtEngine",
+          "name": "newDebtEngine",
+          "type": "address"
+        }
+      ],
+      "name": "DebtEngine",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "DebtInstrumentLogEvent",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "DebtLogEvent",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "DEBT_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "creditEvents",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bool",
+              "name": "flagDefault",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "flagRedeemed",
+              "type": "bool"
+            },
+            {
+              "internalType": "string",
+              "name": "rating",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct ICMTATCreditEvents.CreditEvents",
+          "name": "creditEvents_",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "debt",
+      "outputs": [
+        {
+          "components": [
+            {
+              "components": [
+                {
+                  "internalType": "string",
+                  "name": "issuerName",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "issuerDescription",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "guarantor",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "debtHolder",
+                  "type": "string"
+                }
+              ],
+              "internalType": "struct ICMTATDebt.DebtIdentifier",
+              "name": "debtIdentifier",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "uint256",
+                  "name": "interestRate",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "parValue",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "minimumDenomination",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "issuanceDate",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "maturityDate",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "couponPaymentFrequency",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "interestScheduleFormat",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "interestPaymentDate",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "dayCountConvention",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "businessDayConvention",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "currency",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "currencyContract",
+                  "type": "address"
+                }
+              ],
+              "internalType": "struct ICMTATDebt.DebtInstrument",
+              "name": "debtInstrument",
+              "type": "tuple"
+            }
+          ],
+          "internalType": "struct ICMTATDebt.DebtInformation",
+          "name": "debtInformation_",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "debtEngine",
+      "outputs": [
+        {
+          "internalType": "contract IDebtEngine",
+          "name": "debtEngine_",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "bool",
+              "name": "flagDefault",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "flagRedeemed",
+              "type": "bool"
+            },
+            {
+              "internalType": "string",
+              "name": "rating",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct ICMTATCreditEvents.CreditEvents",
+          "name": "creditEvents_",
+          "type": "tuple"
+        }
+      ],
+      "name": "setCreditEvents",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "components": [
+                {
+                  "internalType": "string",
+                  "name": "issuerName",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "issuerDescription",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "guarantor",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "debtHolder",
+                  "type": "string"
+                }
+              ],
+              "internalType": "struct ICMTATDebt.DebtIdentifier",
+              "name": "debtIdentifier",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "uint256",
+                  "name": "interestRate",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "parValue",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "minimumDenomination",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "issuanceDate",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "maturityDate",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "couponPaymentFrequency",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "interestScheduleFormat",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "interestPaymentDate",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "dayCountConvention",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "businessDayConvention",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "currency",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "currencyContract",
+                  "type": "address"
+                }
+              ],
+              "internalType": "struct ICMTATDebt.DebtInstrument",
+              "name": "debtInstrument",
+              "type": "tuple"
+            }
+          ],
+          "internalType": "struct ICMTATDebt.DebtInformation",
+          "name": "debt_",
+          "type": "tuple"
+        }
+      ],
+      "name": "setDebt",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "contract IDebtEngine",
+          "name": "debtEngine_",
+          "type": "address"
+        }
+      ],
+      "name": "setDebtEngine",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "interestRate",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "parValue",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "minimumDenomination",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string",
+              "name": "issuanceDate",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "maturityDate",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "couponPaymentFrequency",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "interestScheduleFormat",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "interestPaymentDate",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "dayCountConvention",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "businessDayConvention",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "currency",
+              "type": "string"
+            },
+            {
+              "internalType": "address",
+              "name": "currencyContract",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct ICMTATDebt.DebtInstrument",
+          "name": "debtInstrument_",
+          "type": "tuple"
+        }
+      ],
+      "name": "setDebtInstrument",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x",
+  "deployedBytecode": "0x",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}

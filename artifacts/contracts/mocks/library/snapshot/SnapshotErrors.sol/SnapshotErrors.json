@@ -1,0 +1,95 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "SnapshotErrors",
+  "sourceName": "contracts/mocks/library/snapshot/SnapshotErrors.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "CMTAT_SnapshotModule_NoSnapshotScheduled",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CMTAT_SnapshotModule_SnapshotAlreadyDone",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CMTAT_SnapshotModule_SnapshotAlreadyExists",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CMTAT_SnapshotModule_SnapshotNotFound",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "time",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "CMTAT_SnapshotModule_SnapshotScheduledInThePast",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "time",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "nextSnapshotTimestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "CMTAT_SnapshotModule_SnapshotTimestampAfterNextSnapshot",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "time",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "lastSnapshotTimestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "CMTAT_SnapshotModule_SnapshotTimestampBeforeLastSnapshot",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "time",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "previousSnapshotTimestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "CMTAT_SnapshotModule_SnapshotTimestampBeforePreviousSnapshot",
+      "type": "error"
+    }
+  ],
+  "bytecode": "0x60556032600b8282823980515f1a607314602657634e487b7160e01b5f525f60045260245ffd5b305f52607381538281f3fe730000000000000000000000000000000000000000301460806040525f5ffdfea2646970667358221220d740c5247706170c324e5ed5b62d35c4358d6adbe78f7b5b14341e760e7d11e364736f6c634300081e0033",
+  "deployedBytecode": "0x730000000000000000000000000000000000000000301460806040525f5ffdfea2646970667358221220d740c5247706170c324e5ed5b62d35c4358d6adbe78f7b5b14341e760e7d11e364736f6c634300081e0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}

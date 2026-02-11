@@ -7,6 +7,7 @@ import { IERC165 } from "@openzeppelin/contracts/interfaces/IERC165.sol";
 /* ==== Wrapper === */
 // Security
 import {AccessControlUpgradeable, AccessControlModule} from "./wrapper/security/AccessControlModule.sol";
+import {AdminTimelockModule} from "./wrapper/security/AdminTimelockModule.sol";
 // Core
 import {VersionModule} from "./wrapper/core/VersionModule.sol";
 import {ERC20BurnModule, ERC20BurnModuleInternal} from "./wrapper/core/ERC20BurnModule.sol";
@@ -35,6 +36,7 @@ abstract contract CMTATBaseCommon is
     ERC20EnforcementModule,
     DocumentEngineModule,
     ExtraInformationModule,
+    AdminTimelockModule,
     AccessControlModule,
     // Interfaces
     IBurnMintERC20,
@@ -215,7 +217,9 @@ abstract contract CMTATBaseCommon is
     * @custom:access-control
     * - the caller must have the `DEFAULT_ADMIN_ROLE`.
     */
-    function _authorizeERC20AttributeManagement() internal virtual override(ERC20BaseModule) onlyRole(DEFAULT_ADMIN_ROLE){}
+    function _authorizeERC20AttributeManagement() internal virtual override(ERC20BaseModule) onlyRole(DEFAULT_ADMIN_ROLE){
+        _enforceAdminTimelock();
+    }
 
     /** 
     * @custom:access-control
@@ -233,29 +237,40 @@ abstract contract CMTATBaseCommon is
     * @custom:access-control
     * - the caller must have the `DOCUMENT_ROLE`.
     */
-    function  _authorizeDocumentManagement() internal virtual override(DocumentEngineModule) onlyRole(DOCUMENT_ROLE){}
+    function  _authorizeDocumentManagement() internal virtual override(DocumentEngineModule) onlyRole(DOCUMENT_ROLE){
+        _enforceAdminTimelock();
+    }
 
     /** 
     * @custom:access-control
     * - the caller must have the `EXTRA_INFORMATION_ROLE`.
     */
-    function  _authorizeExtraInfoManagement() internal virtual override(ExtraInformationModule) onlyRole(EXTRA_INFORMATION_ROLE){}
+    function  _authorizeExtraInfoManagement() internal virtual override(ExtraInformationModule) onlyRole(EXTRA_INFORMATION_ROLE){
+        _enforceAdminTimelock();
+    }
 
     /** 
     * @custom:access-control
     * - the caller must have the `ERC20ENFORCER_ROLE`.
     */
-    function _authorizeERC20Enforcer() internal virtual override(ERC20EnforcementModule) onlyRole(ERC20ENFORCER_ROLE){}
+    function _authorizeERC20Enforcer() internal virtual override(ERC20EnforcementModule) onlyRole(ERC20ENFORCER_ROLE){
+        _enforceAdminTimelock();
+    }
 
     /** 
     * @custom:access-control
     * - the caller must have the `DEFAULT_ADMIN_ROLE`.
     */
-    function _authorizeForcedTransfer() internal virtual override(ERC20EnforcementModule) onlyRole(DEFAULT_ADMIN_ROLE){}
+    function _authorizeForcedTransfer() internal virtual override(ERC20EnforcementModule) onlyRole(DEFAULT_ADMIN_ROLE){
+        _enforceAdminTimelock();
+    }
 
     /** 
     * @custom:access-control
     * - the caller must have the `SNAPSHOOTER_ROLE`.
     */
-    function _authorizeSnapshots() internal virtual override(SnapshotEngineModule) onlyRole(SNAPSHOOTER_ROLE){}
+    function _authorizeSnapshots() internal virtual override(SnapshotEngineModule) onlyRole(SNAPSHOOTER_ROLE){
+        _enforceAdminTimelock();
+    }
+
 }

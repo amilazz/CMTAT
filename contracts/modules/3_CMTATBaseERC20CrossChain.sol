@@ -103,7 +103,9 @@ abstract contract CMTATBaseERC20CrossChain is ERC20CrossChainModule, CCIPModule,
     * @custom:access-control
     * - the caller must have the `DEFAULT_ADMIN_ROLE`.
     */
-    function _authorizeCCIPSetAdmin() internal virtual override(CCIPModule) onlyRole(DEFAULT_ADMIN_ROLE) {}
+    function _authorizeCCIPSetAdmin() internal virtual override(CCIPModule) onlyRole(DEFAULT_ADMIN_ROLE) {
+        _enforceAdminTimelock();
+    }
 
     /** 
     * @dev 

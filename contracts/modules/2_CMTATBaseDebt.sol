@@ -8,5 +8,7 @@ import {CMTATBaseRuleEngine} from "./1_CMTATBaseRuleEngine.sol";
 * @title Extend CMTAT Base with option modules
 */
 abstract contract CMTATBaseDebt is CMTATBaseRuleEngine, DebtEngineModule {
-   function _authorizeDebtManagement() internal virtual override(DebtModule) onlyRole(DEBT_ROLE){}
+   function _authorizeDebtManagement() internal virtual override(DebtModule) onlyRole(DEBT_ROLE){
+      _enforceAdminTimelock();
+   }
 }

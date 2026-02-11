@@ -10,6 +10,7 @@ import {ValidationModule} from "./wrapper/controllers/ValidationModule.sol";
 /* ==== Wrapper === */
 // Security
 import {AccessControlModule, AccessControlUpgradeable} from "./wrapper/security/AccessControlModule.sol";
+import {AdminTimelockModule} from "./wrapper/security/AdminTimelockModule.sol";
 // Core
 import {VersionModule} from "./wrapper/core/VersionModule.sol";
 // Extensions
@@ -32,6 +33,7 @@ abstract contract CMTATBaseGeneric is
     // Extension
     DocumentEngineModule,
     ExtraInformationModule,
+    AdminTimelockModule,
     AccessControlModule
 {  
     /*//////////////////////////////////////////////////////////////
@@ -85,6 +87,11 @@ abstract contract CMTATBaseGeneric is
     //////////////////////////////////////////////////////////////*/
 
     /* ==== Access Control ==== */
-    function  _authorizeDocumentManagement() internal virtual override(DocumentEngineModule) onlyRole(DOCUMENT_ROLE){}
-    function  _authorizeExtraInfoManagement() internal virtual override(ExtraInformationModule) onlyRole(EXTRA_INFORMATION_ROLE){}
+    function  _authorizeDocumentManagement() internal virtual override(DocumentEngineModule) onlyRole(DOCUMENT_ROLE){
+        _enforceAdminTimelock();
+    }
+    function  _authorizeExtraInfoManagement() internal virtual override(ExtraInformationModule) onlyRole(EXTRA_INFORMATION_ROLE){
+        _enforceAdminTimelock();
+    }
+
 }

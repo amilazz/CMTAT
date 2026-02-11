@@ -1,0 +1,141 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "RuleMockMint",
+  "sourceName": "contracts/mocks/RuleEngine/RuleMockMint.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint8",
+          "name": "_restrictionCode",
+          "type": "uint8"
+        }
+      ],
+      "name": "canReturnTransferRestrictionCode",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_from",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "canTransfer",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_from",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "detectTransferRestriction",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_from",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "detectTransferRestrictionFrom",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint8",
+          "name": "_restrictionCode",
+          "type": "uint8"
+        }
+      ],
+      "name": "messageForTransferRestriction",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b506102e38061001c5f395ff3fe608060405234801561000f575f5ffd5b5060043610610055575f3560e01c80637d045df6146100595780637f4ab1dd14610085578063d32c7bb5146100a5578063d4ce1415146100ca578063e46638e6146100dd575b5f5ffd5b6100706100673660046101bb565b60ff1660141490565b60405190151581526020015b60405180910390f35b6100986100933660046101bb565b6100f0565b60405161007c91906101db565b6100b86100b336600461022b565b61015d565b60405160ff909116815260200161007c565b6100b86100d8366004610273565b610172565b6100706100eb366004610273565b6101a3565b606060ff8216601414610129576040518060400160405280600e81526020016d10dbd919481b9bdd08199bdd5b9960921b815250610157565b6040518060400160405280601481526020017309ad2dce840c2dadeeadce840e8dede40d0d2ced60631b8152505b92915050565b5f610169848484610172565b95945050505050565b5f6001600160a01b0384166101995760198210610190576014610192565b5f5b905061019c565b505f5b9392505050565b5f6101af848484610172565b60ff1615949350505050565b5f602082840312156101cb575f5ffd5b813560ff8116811461019c575f5ffd5b602081525f82518060208401528060208501604085015e5f604082850101526040601f19601f83011684010191505092915050565b80356001600160a01b0381168114610226575f5ffd5b919050565b5f5f5f5f6080858703121561023e575f5ffd5b61024785610210565b935061025560208601610210565b925061026360408601610210565b9396929550929360600135925050565b5f5f5f60608486031215610285575f5ffd5b61028e84610210565b925061029c60208501610210565b92959294505050604091909101359056fea2646970667358221220e9468a8e96f6453226e13929e12d0d7eab845c84057a968ec7199eb1fc1eab8d64736f6c634300081e0033",
+  "deployedBytecode": "0x608060405234801561000f575f5ffd5b5060043610610055575f3560e01c80637d045df6146100595780637f4ab1dd14610085578063d32c7bb5146100a5578063d4ce1415146100ca578063e46638e6146100dd575b5f5ffd5b6100706100673660046101bb565b60ff1660141490565b60405190151581526020015b60405180910390f35b6100986100933660046101bb565b6100f0565b60405161007c91906101db565b6100b86100b336600461022b565b61015d565b60405160ff909116815260200161007c565b6100b86100d8366004610273565b610172565b6100706100eb366004610273565b6101a3565b606060ff8216601414610129576040518060400160405280600e81526020016d10dbd919481b9bdd08199bdd5b9960921b815250610157565b6040518060400160405280601481526020017309ad2dce840c2dadeeadce840e8dede40d0d2ced60631b8152505b92915050565b5f610169848484610172565b95945050505050565b5f6001600160a01b0384166101995760198210610190576014610192565b5f5b905061019c565b505f5b9392505050565b5f6101af848484610172565b60ff1615949350505050565b5f602082840312156101cb575f5ffd5b813560ff8116811461019c575f5ffd5b602081525f82518060208401528060208501604085015e5f604082850101526040601f19601f83011684010191505092915050565b80356001600160a01b0381168114610226575f5ffd5b919050565b5f5f5f5f6080858703121561023e575f5ffd5b61024785610210565b935061025560208601610210565b925061026360408601610210565b9396929550929360600135925050565b5f5f5f60608486031215610285575f5ffd5b61028e84610210565b925061029c60208501610210565b92959294505050604091909101359056fea2646970667358221220e9468a8e96f6453226e13929e12d0d7eab845c84057a968ec7199eb1fc1eab8d64736f6c634300081e0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}

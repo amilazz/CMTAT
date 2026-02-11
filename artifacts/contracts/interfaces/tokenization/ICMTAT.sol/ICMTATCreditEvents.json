@@ -1,0 +1,41 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "ICMTATCreditEvents",
+  "sourceName": "contracts/interfaces/tokenization/ICMTAT.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "creditEvents",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bool",
+              "name": "flagDefault",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "flagRedeemed",
+              "type": "bool"
+            },
+            {
+              "internalType": "string",
+              "name": "rating",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct ICMTATCreditEvents.CreditEvents",
+          "name": "creditEvents_",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x",
+  "deployedBytecode": "0x",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}

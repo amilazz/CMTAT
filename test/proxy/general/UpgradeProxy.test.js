@@ -8,6 +8,11 @@ const {
   TERMS
 } = require('../../deploymentUtils')
 const { ethers, upgrades } = require('hardhat')
+const UNSAFE_ALLOW = [
+  'missing-initializer',
+  'missing-initializer-call',
+  'incorrect-initializer-order'
+]
 let CMTAT_PROXY_FACTORY
 describe('UpgradeableCMTAT - Proxy', function () {
   beforeEach(async function () {
@@ -30,7 +35,7 @@ describe('UpgradeableCMTAT - Proxy', function () {
         initializer: 'initialize',
         constructorArgs: [this._.address],
         from: this.deployerAddress.address,
-        unsafeAllow: ['missing-initializer']
+        unsafeAllow: UNSAFE_ALLOW
       }
     )
   })

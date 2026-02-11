@@ -2,6 +2,11 @@ const { loadFixture } = require('@nomicfoundation/hardhat-network-helpers')
 const { ZERO_ADDRESS } = require('./utils')
 const { ethers, upgrades } = require('hardhat')
 const DEPLOYMENT_DECIMAL = 0n
+const UNSAFE_ALLOW = [
+  'missing-initializer',
+  'missing-initializer-call',
+  'incorrect-initializer-order'
+]
 // hash = keccak256("doc1Hash");
 const TERMS = [
   'doc1',
@@ -158,7 +163,7 @@ async function deployCMTATERC1363Proxy (forwarder, admin, deployerAddress) {
       initializer: 'initialize',
       constructorArgs: [forwarder],
       from: deployerAddress,
-      unsafeAllow: ['missing-initializer']
+      unsafeAllow: UNSAFE_ALLOW
     }
   )
   return ETHERS_CMTAT_PROXY
@@ -182,7 +187,7 @@ async function deployCMTATAllowlistProxy (forwarder, admin, deployerAddress) {
       initializer: 'initialize',
       constructorArgs: [forwarder],
       from: deployerAddress,
-      unsafeAllow: ['missing-initializer']
+      unsafeAllow: UNSAFE_ALLOW
     }
   )
   return ETHERS_CMTAT_PROXY
@@ -200,7 +205,7 @@ async function deployCMTATLightProxy (admin, deployerAddress) {
       initializer: 'initialize',
       constructorArgs: [],
       from: deployerAddress,
-      unsafeAllow: ['missing-initializer']
+      unsafeAllow: UNSAFE_ALLOW
     }
   )
   return ETHERS_CMTAT_PROXY
@@ -223,7 +228,7 @@ async function deployCMTATERC7551Proxy (forwarder, admin, deployerAddress) {
       initializer: 'initialize',
       constructorArgs: [forwarder],
       from: deployerAddress,
-      unsafeAllow: ['missing-initializer']
+      unsafeAllow: UNSAFE_ALLOW
     }
   )
   return ETHERS_CMTAT_PROXY
@@ -246,7 +251,7 @@ async function deployCMTATProxy (forwarder, admin, deployerAddress) {
       initializer: 'initialize',
       constructorArgs: [forwarder],
       from: deployerAddress,
-      unsafeAllow: ['missing-initializer']
+      unsafeAllow: UNSAFE_ALLOW
     }
   )
   return ETHERS_CMTAT_PROXY
@@ -269,7 +274,7 @@ async function deployCMTATDebtProxy (_, admin, deployerAddress) {
       initializer: 'initialize',
       constructorArgs: [],
       from: deployerAddress,
-      unsafeAllow: ['missing-initializer']
+      unsafeAllow: UNSAFE_ALLOW
     }
   )
   return ETHERS_CMTAT_PROXY
@@ -292,7 +297,7 @@ async function deployCMTATUUPSProxy (_, admin, deployerAddress) {
       initializer: 'initialize',
       constructorArgs: [_],
       from: deployerAddress,
-      unsafeAllow: ['missing-initializer', 'missing-initializer-call']
+      unsafeAllow: UNSAFE_ALLOW
     }
   )
   return ETHERS_CMTAT_PROXY
@@ -326,7 +331,7 @@ async function deployCMTATProxyWithParameter (
       initializer: 'initialize',
       constructorArgs: [forwarderIrrevocable],
       from: deployerAddress,
-      unsafeAllow: ['missing-initializer']
+      unsafeAllow: UNSAFE_ALLOW
     }
   )
   // return ETHERS_CMTAT_PROXY.getAddress()

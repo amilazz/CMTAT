@@ -30,6 +30,11 @@ const SnapshotModuleMultiplePlannedTest = require('../common/SnapshotModuleCommo
 const SnapshotModuleOnePlannedSnapshotTest = require('../common/SnapshotModuleCommon/global/SnapshotModuleOnePlannedSnapshotTest')
 const SnapshotModuleZeroPlannedSnapshotTest = require('../common/SnapshotModuleCommon/global/SnapshotModuleZeroPlannedSnapshot')
 const SnapshotModuleSetSnapshotEngineCommon = require('../common/SnapshotModuleCommon/SnapshotModuleSetSnapshotEngineCommon')
+const UNSAFE_ALLOW = [
+  'missing-initializer',
+  'missing-initializer-call',
+  'incorrect-initializer-order'
+]
 
 const VALUE = 20n
 describe('CMTAT UUPS - Manual Deployment', function () {
@@ -42,7 +47,7 @@ describe('CMTAT UUPS - Manual Deployment', function () {
       initializer: false,
       constructorArgs: [ZERO_ADDRESS],
       from: this.admin,
-      unsafeAllow: ['missing-initializer', 'missing-initializer-call']
+      unsafeAllow: UNSAFE_ALLOW
     })
 
     await this.cmtat.initialize(

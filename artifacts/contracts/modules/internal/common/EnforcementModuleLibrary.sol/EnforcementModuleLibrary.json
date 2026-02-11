@@ -1,0 +1,21 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "EnforcementModuleLibrary",
+  "sourceName": "contracts/modules/internal/common/EnforcementModuleLibrary.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "CMTAT_Enforcement_AccountsValueslengthMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CMTAT_Enforcement_EmptyAccounts",
+      "type": "error"
+    }
+  ],
+  "bytecode": "0x60556032600b8282823980515f1a607314602657634e487b7160e01b5f525f60045260245ffd5b305f52607381538281f3fe730000000000000000000000000000000000000000301460806040525f5ffdfea2646970667358221220366b0951b45e3c880b14b961ab45c37a443ae86af3eb3f592f16efe566cb655e64736f6c634300081e0033",
+  "deployedBytecode": "0x730000000000000000000000000000000000000000301460806040525f5ffdfea2646970667358221220366b0951b45e3c880b14b961ab45c37a443ae86af3eb3f592f16efe566cb655e64736f6c634300081e0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}

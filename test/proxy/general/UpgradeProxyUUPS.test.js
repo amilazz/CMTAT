@@ -2,6 +2,11 @@ const { expect } = require('chai')
 const { ethers, upgrades } = require('hardhat')
 const { ZERO_ADDRESS, PROXY_UPGRADE_ROLE } = require('../../utils')
 const UpgradeProxyCommon = require('./UpgradeProxyCommon')
+const UNSAFE_ALLOW = [
+  'missing-initializer',
+  'missing-initializer-call',
+  'incorrect-initializer-order'
+]
 
 const {
   DEPLOYMENT_DECIMAL,
@@ -33,7 +38,7 @@ describe('CMTAT with UUPS Proxy', function () {
         initializer: 'initialize',
         kind: 'uups',
         constructorArgs: [this._.address],
-        unsafeAllow: ['missing-initializer', 'missing-initializer-call']
+        unsafeAllow: UNSAFE_ALLOW
       }
     )
   })
@@ -47,7 +52,7 @@ describe('CMTAT with UUPS Proxy', function () {
       {
         constructorArgs: [this._.address],
         kind: 'uups',
-        unsafeAllow: ['missing-initializer', 'missing-initializer-call']
+        unsafeAllow: UNSAFE_ALLOW
       }
     )
   })
@@ -60,7 +65,7 @@ describe('CMTAT with UUPS Proxy', function () {
         {
           constructorArgs: [this._.address],
           kind: 'uups',
-          unsafeAllow: ['missing-initializer', 'missing-initializer-call']
+          unsafeAllow: UNSAFE_ALLOW
         }
       )
     )

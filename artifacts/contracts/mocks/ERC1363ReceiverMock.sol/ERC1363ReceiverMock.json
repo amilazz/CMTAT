@@ -1,0 +1,76 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "ERC1363ReceiverMock",
+  "sourceName": "contracts/mocks/ERC1363ReceiverMock.sol",
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "operator",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "name": "TokensReceived",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "operator",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "name": "onTransferReceived",
+      "outputs": [
+        {
+          "internalType": "bytes4",
+          "name": "",
+          "type": "bytes4"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b506101da8061001c5f395ff3fe608060405234801561000f575f5ffd5b5060043610610029575f3560e01c806388a7ca5c1461002d575b5f5ffd5b61004061003b3660046100da565b61005d565b6040516001600160e01b0319909116815260200160405180910390f35b5f846001600160a01b0316866001600160a01b03167f01db5e58326b109682dc160b2e51aa7bf7e8d8ccf74bc242a3c50217937890558686866040516100a59392919061016f565b60405180910390a350632229f29760e21b95945050505050565b80356001600160a01b03811681146100d5575f5ffd5b919050565b5f5f5f5f5f608086880312156100ee575f5ffd5b6100f7866100bf565b9450610105602087016100bf565b935060408601359250606086013567ffffffffffffffff811115610127575f5ffd5b8601601f81018813610137575f5ffd5b803567ffffffffffffffff81111561014d575f5ffd5b88602082840101111561015e575f5ffd5b959894975092955050506020019190565b83815260406020820152816040820152818360608301375f818301606090810191909152601f909201601f191601019291505056fea2646970667358221220a6e42bd1530ad4aaaa401c9f229c4a5611fe1621f3f124a3cee88653b71855de64736f6c634300081e0033",
+  "deployedBytecode": "0x608060405234801561000f575f5ffd5b5060043610610029575f3560e01c806388a7ca5c1461002d575b5f5ffd5b61004061003b3660046100da565b61005d565b6040516001600160e01b0319909116815260200160405180910390f35b5f846001600160a01b0316866001600160a01b03167f01db5e58326b109682dc160b2e51aa7bf7e8d8ccf74bc242a3c50217937890558686866040516100a59392919061016f565b60405180910390a350632229f29760e21b95945050505050565b80356001600160a01b03811681146100d5575f5ffd5b919050565b5f5f5f5f5f608086880312156100ee575f5ffd5b6100f7866100bf565b9450610105602087016100bf565b935060408601359250606086013567ffffffffffffffff811115610127575f5ffd5b8601601f81018813610137575f5ffd5b803567ffffffffffffffff81111561014d575f5ffd5b88602082840101111561015e575f5ffd5b959894975092955050506020019190565b83815260406020820152816040820152818360608301375f818301606090810191909152601f909201601f191601019291505056fea2646970667358221220a6e42bd1530ad4aaaa401c9f229c4a5611fe1621f3f124a3cee88653b71855de64736f6c634300081e0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}

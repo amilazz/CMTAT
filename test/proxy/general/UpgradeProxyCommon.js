@@ -1,5 +1,10 @@
 const { expect } = require('chai')
 const { ethers, upgrades } = require('hardhat')
+const UNSAFE_ALLOW = [
+  'missing-initializer',
+  'missing-initializer-call',
+  'incorrect-initializer-order'
+]
 function UpgradeProxyCommon () {
   /*
    * Functions used: balanceOf, totalSupply, mint
@@ -31,7 +36,7 @@ function UpgradeProxyCommon () {
         {
           constructorArgs: [this._.address],
           kind: 'uups',
-          unsafeAllow: ['missing-initializer', 'missing-initializer-call']
+          unsafeAllow: UNSAFE_ALLOW
         }
       )
     } else {
@@ -40,7 +45,7 @@ function UpgradeProxyCommon () {
         this.CMTAT_PROXY_TestFactory,
         {
           constructorArgs: [this._.address],
-          unsafeAllow: ['missing-initializer', 'missing-initializer-call']
+          unsafeAllow: UNSAFE_ALLOW
         }
       )
     }
