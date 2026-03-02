@@ -2,6 +2,12 @@
 
 ## CMTATStandaloneERC721
 
+Standalone, non-upgradeable CMTAT ERC-721 deployment entrypoint.
+
+_Use this contract when the token should be deployed without a proxy. The constructor
+executes the full initializer chain immediately so the instance is initialized atomically
+at deployment time._
+
 ### constructor
 
 ```solidity

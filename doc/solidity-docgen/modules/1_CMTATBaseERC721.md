@@ -2,7 +2,10 @@
 
 ## CMTATBaseERC721
 
-_CMTAT ERC-721 base with rule-engine validation._
+ERC-721 CMTAT base with pause, enforcement, and rule-engine validation.
+
+_This layer completes the operational ERC-721 deployment path by wiring pausable
+behavior and the external rule engine into {CMTATBaseERC721Common}._
 
 ### __CMTAT_pausable_init_unchained
 
@@ -10,7 +13,7 @@ _CMTAT ERC-721 base with rule-engine validation._
 function __CMTAT_pausable_init_unchained() internal virtual
 ```
 
-_Initializes Pausable state for ERC-721 deployments._
+_Initializes pausable state for ERC-721 deployments._
 
 ### __CMTAT_internal_init_unchained
 
@@ -18,7 +21,7 @@ _Initializes Pausable state for ERC-721 deployments._
 function __CMTAT_internal_init_unchained(struct ICMTATConstructor.Engine engines_) internal virtual
 ```
 
-_Initializes rule engine state for ERC-721 deployments._
+_Initializes the rule engine used to validate mints, burns, and transfers._
 
 #### Parameters
 
@@ -32,9 +35,11 @@ _Initializes rule engine state for ERC-721 deployments._
 function canTransfer(address from, address to, uint256 value) public view virtual returns (bool)
 ```
 
-Returns true if a transfer is allowed for the given addresses.
+Returns whether a transfer is allowed.
 
-_The `value` parameter has no ERC-721 meaning; it is ignored and treated as 1._
+_This preserves the ERC-20 style compliance surface used elsewhere in CMTAT.
+The `value` parameter has no ERC-721 meaning, so the rule engine is queried with
+an amount of `1`._
 
 #### Parameters
 
@@ -56,9 +61,11 @@ _The `value` parameter has no ERC-721 meaning; it is ignored and treated as 1._
 function canTransferFrom(address spender, address from, address to, uint256 value) public view virtual returns (bool)
 ```
 
-Returns true if a transferFrom is allowed for the given addresses.
+Returns whether a delegated transfer is allowed.
 
-_The `value` parameter has no ERC-721 meaning; it is ignored and treated as 1._
+_This preserves the ERC-20 style compliance surface used elsewhere in CMTAT.
+The `value` parameter has no ERC-721 meaning, so the rule engine is queried with
+an amount of `1`._
 
 #### Parameters
 
@@ -81,7 +88,9 @@ _The `value` parameter has no ERC-721 meaning; it is ignored and treated as 1._
 function _checkTransferred(address spender, address from, address to, uint256 tokenId) internal virtual
 ```
 
-_Validates transfers using the rule engine._
+_Validates mints, burns, and transfers using the rule engine.
+The rule engine expects an amount-based interface, so ERC-721 operations are mapped
+to an amount of `1`. The original `tokenId` is still preserved in the revert data._
 
 #### Parameters
 
@@ -98,7 +107,7 @@ _Validates transfers using the rule engine._
 function _authorizePause() internal virtual
 ```
 
-_Enforces {PAUSER_ROLE} for pause/unpause operations._
+_Enforces {PAUSER_ROLE} for pause and unpause operations._
 
 ### _authorizeDeactivate
 

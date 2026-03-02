@@ -10,21 +10,24 @@ import {ICMTATConstructor} from "../interfaces/technical/ICMTATConstructor.sol";
 import {Errors} from "../libraries/Errors.sol";
 
 /**
- * @dev CMTAT ERC-721 base with rule-engine validation.
+ * @title CMTATBaseERC721
+ * @notice ERC-721 CMTAT base with pause, enforcement, and rule-engine validation.
+ * @dev This layer completes the operational ERC-721 deployment path by wiring pausable
+ * behavior and the external rule engine into {CMTATBaseERC721Common}.
  */
 abstract contract CMTATBaseERC721 is CMTATBaseERC721Common, ValidationModuleRuleEngine {
     /*//////////////////////////////////////////////////////////////
                          INITIALIZER FUNCTION
     //////////////////////////////////////////////////////////////*/
     /**
-     * @dev Initializes Pausable state for ERC-721 deployments.
+     * @dev Initializes pausable state for ERC-721 deployments.
      */
     function __CMTAT_pausable_init_unchained() internal virtual override onlyInitializing {
         __Pausable_init_unchained();
     }
 
     /**
-     * @dev Initializes rule engine state for ERC-721 deployments.
+     * @dev Initializes the rule engine used to validate mints, burns, and transfers.
      * @param engines_ External engines (rule, snapshot, document).
      */
     function __CMTAT_internal_init_unchained(
@@ -38,8 +41,10 @@ abstract contract CMTATBaseERC721 is CMTATBaseERC721Common, ValidationModuleRule
     //////////////////////////////////////////////////////////////*/
 
     /**
-     * @notice Returns true if a transfer is allowed for the given addresses.
-     * @dev The `value` parameter has no ERC-721 meaning; it is ignored and treated as 1.
+     * @notice Returns whether a transfer is allowed.
+     * @dev This preserves the ERC-20 style compliance surface used elsewhere in CMTAT.
+     * The `value` parameter has no ERC-721 meaning, so the rule engine is queried with
+     * an amount of `1`.
      * @param from Token owner.
      * @param to Token recipient.
      * @param value Ignored; treated as 1 for ERC-721.
@@ -55,8 +60,10 @@ abstract contract CMTATBaseERC721 is CMTATBaseERC721Common, ValidationModuleRule
     }
 
     /**
-     * @notice Returns true if a transferFrom is allowed for the given addresses.
-     * @dev The `value` parameter has no ERC-721 meaning; it is ignored and treated as 1.
+     * @notice Returns whether a delegated transfer is allowed.
+     * @dev This preserves the ERC-20 style compliance surface used elsewhere in CMTAT.
+     * The `value` parameter has no ERC-721 meaning, so the rule engine is queried with
+     * an amount of `1`.
      * @param spender Operator initiating the transfer.
      * @param from Token owner.
      * @param to Token recipient.
@@ -77,7 +84,9 @@ abstract contract CMTATBaseERC721 is CMTATBaseERC721Common, ValidationModuleRule
                             INTERNAL/PRIVATE FUNCTIONS
     //////////////////////////////////////////////////////////////*/
     /**
-     * @dev Validates transfers using the rule engine.
+     * @dev Validates mints, burns, and transfers using the rule engine.
+     * The rule engine expects an amount-based interface, so ERC-721 operations are mapped
+     * to an amount of `1`. The original `tokenId` is still preserved in the revert data.
      * @param spender Operator initiating the transfer.
      * @param from Token owner (zero address for mints).
      * @param to Token recipient (zero address for burns).
@@ -92,7 +101,7 @@ abstract contract CMTATBaseERC721 is CMTATBaseERC721Common, ValidationModuleRule
     }
 
     /* ==== Access Control ==== */
-    /// @dev Enforces {PAUSER_ROLE} for pause/unpause operations.
+    /// @dev Enforces {PAUSER_ROLE} for pause and unpause operations.
     function _authorizePause() internal virtual override(PauseModule) onlyRole(PAUSER_ROLE) {}
     /// @dev Enforces {DEFAULT_ADMIN_ROLE} for deactivation.
     function _authorizeDeactivate() internal virtual override(PauseModule) onlyRole(DEFAULT_ADMIN_ROLE) {}

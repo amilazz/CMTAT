@@ -7,12 +7,14 @@ import {ERC721Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC72
 
 /**
  * @title ERC721BurnModuleInternal
- * @dev Internal helpers for ERC-721 burn operations, including batch burning.
+ * @notice Internal burn helpers for the ERC-721 deployment path.
+ * @dev This layer centralizes batch burn validation and exposes a hookable burn primitive
+ * so higher layers can add ownership and compliance checks before burning.
  */
 abstract contract ERC721BurnModuleInternal is ERC721Upgradeable {
-    /// @notice Reverts when the owners array is empty.
+    /// @notice Reverts when the owners array is empty during batch burning.
     error CMTAT_BurnModule_EmptyOwners();
-    /// @notice Reverts when owners and tokenIds arrays have mismatched lengths.
+    /// @notice Reverts when owners and tokenIds arrays have mismatched lengths during batch burning.
     error CMTAT_BurnModule_OwnersTokenIdsLengthMismatch();
 
     /*//////////////////////////////////////////////////////////////
@@ -20,6 +22,7 @@ abstract contract ERC721BurnModuleInternal is ERC721Upgradeable {
     //////////////////////////////////////////////////////////////*/
     /**
      * @dev Burns multiple ERC-721 tokens.
+     * Both arrays must have the same non-zero length.
      * @param owners The expected owners for each tokenId.
      * @param tokenIds The tokenIds to burn.
      */
@@ -32,7 +35,8 @@ abstract contract ERC721BurnModuleInternal is ERC721Upgradeable {
     }
 
     /**
-     * @dev Hook for burning. Can be overridden to add validation or side effects.
+     * @dev Hook for burning. Override this to add validation or side effects before
+     * the underlying ERC-721 burn is executed.
      * @param owner Expected current owner of the token.
      * @param tokenId TokenId to burn.
      */

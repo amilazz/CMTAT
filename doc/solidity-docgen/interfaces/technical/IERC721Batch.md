@@ -4,7 +4,9 @@
 
 Batch operations for ERC-721 style tokens.
 
-_This interface is specific to the CMTAT ERC-721 deployment._
+_This interface is specific to the CMTAT ERC-721 deployment path. Each batch
+function preserves the semantics of the corresponding single-token operation while
+reducing transaction overhead._
 
 ### BatchMint
 
@@ -64,6 +66,8 @@ function batchMint(address[] recipients, uint256[] tokenIds) external
 
 Mints multiple ERC-721 tokens in a single transaction.
 
+_`recipients` and `tokenIds` are expected to have the same non-zero length._
+
 #### Parameters
 
 | Name | Type | Description |
@@ -78,6 +82,8 @@ function batchBurn(address[] owners, uint256[] tokenIds, bytes data) external
 ```
 
 Burns multiple ERC-721 tokens in a single transaction.
+
+_`owners` and `tokenIds` are expected to have the same non-zero length._
 
 #### Parameters
 
@@ -94,6 +100,8 @@ function batchTransferFrom(address from, address[] recipients, uint256[] tokenId
 ```
 
 Transfers multiple ERC-721 tokens in a single transaction.
+
+_`recipients` and `tokenIds` are expected to have the same non-zero length._
 
 #### Parameters
 

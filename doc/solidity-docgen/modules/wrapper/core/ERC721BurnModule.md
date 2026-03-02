@@ -2,7 +2,10 @@
 
 ## ERC721BurnModule
 
-_Burning functions for ERC-721 tokens, including batch burning._
+Public burn surface for the CMTAT ERC-721 flow.
+
+_Exposes single and batch burn operations while delegating authorization and
+ownership validation details to derived contracts._
 
 ### BURNER_ROLE
 
@@ -27,6 +30,8 @@ function burn(uint256 tokenId) public virtual
 ```
 
 Burns a token by tokenId.
+
+_The current owner is looked up before the burn hook is executed._
 
 #### Parameters
 
@@ -59,6 +64,8 @@ function batchBurn(address[] owners, uint256[] tokenIds, bytes data) public virt
 ```
 
 Burns multiple tokens in a single call.
+
+_`owners` and `tokenIds` must have the same non-zero length._
 
 #### Parameters
 

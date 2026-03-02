@@ -2,15 +2,21 @@
 
 ## CMTATBaseERC721ERC2771
 
+Adds ERC-2771 meta-transaction support to the ERC-721 deployment path.
+
+_This layer resolves the context overrides required when combining the CMTAT ERC-721
+stack with OpenZeppelin's trusted-forwarder context._
+
 ### _msgSender
 
 ```solidity
 function _msgSender() internal view virtual returns (address sender)
 ```
 
-Returns the sender for ERC2771 meta-transactions.
+Returns the effective sender for the current call.
 
-_This override is only required when using ERC2771Module._
+_When the trusted forwarder is used, this resolves the original signer instead of
+the forwarder address._
 
 ### _contextSuffixLength
 
@@ -18,9 +24,9 @@ _This override is only required when using ERC2771Module._
 function _contextSuffixLength() internal view virtual returns (uint256)
 ```
 
-Returns the ERC2771 context suffix length.
+Returns the calldata suffix length reserved for ERC-2771 context.
 
-_This override is only required when using ERC2771Module._
+_This is used by OpenZeppelin's ERC-2771 machinery to strip appended sender data._
 
 ### _msgData
 
@@ -28,7 +34,8 @@ _This override is only required when using ERC2771Module._
 function _msgData() internal view virtual returns (bytes)
 ```
 
-Returns the calldata excluding the ERC2771 context suffix.
+Returns calldata without the ERC-2771 context suffix.
 
-_This override is only required when using ERC2771Module._
+_When forwarded calls are used, the appended sender bytes are excluded from the
+application-visible calldata._
 

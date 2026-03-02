@@ -25,7 +25,11 @@ import {IERC721Batch} from "../interfaces/technical/IERC721Batch.sol";
 import {Errors} from "../libraries/Errors.sol";
 
 /**
- * @dev CMTAT ERC-721 base with rule-engine validation and snapshot support.
+ * @title CMTATBaseERC721Common
+ * @notice Shared ERC-721 foundation for CMTAT deployments.
+ * @dev This base composes minting, burning, auto-generated tokenIds, document metadata,
+ * snapshot integration, and access control. Compliance policy is intentionally left to
+ * derived contracts through the {_checkTransferred} hook.
  */
 abstract contract CMTATBaseERC721Common is
     VersionModule,
@@ -37,9 +41,9 @@ abstract contract CMTATBaseERC721Common is
     ExtraInformationModule,
     AccessControlModule
 {
-    /// @notice Reverts when the recipients array is empty.
+    /// @notice Reverts when the recipients array is empty during batch transfer.
     error CMTAT_TransferModule_EmptyRecipients();
-    /// @notice Reverts when recipients and tokenIds arrays have mismatched lengths.
+    /// @notice Reverts when recipients and tokenIds arrays have mismatched lengths during batch transfer.
     error CMTAT_TransferModule_RecipientsTokenIdsLengthMismatch();
 
     /* ============ ERC-7201 ============ */
@@ -58,8 +62,9 @@ abstract contract CMTATBaseERC721Common is
     //////////////////////////////////////////////////////////////*/
 
     /**
-     * @notice Initializes the proxy contract.
-     * @dev The call will revert if the contract was deployed without a proxy.
+     * @notice Initializes the ERC-721 CMTAT instance.
+     * @dev This entrypoint is called by proxies during deployment and by the standalone
+     * constructor during direct deployments.
      * @param admin Address of the admin of contract (access control).
      * @param ERC721Attributes_ ERC-721 name, symbol, and auto-mint start tokenId.
      * @param extraInformationAttributes_ TokenId, terms, information metadata.
@@ -80,7 +85,9 @@ abstract contract CMTATBaseERC721Common is
     }
 
     /**
-     * @dev Calls the different initialize functions from the different modules.
+     * @dev Executes the full initialization sequence for the composed ERC-721 stack.
+     * The sequence is split into OpenZeppelin state, internal validation hooks, and
+     * wrapper modules so derived contracts can override each stage cleanly.
      * @param admin Address of the admin of contract (access control).
      * @param ERC721Attributes_ ERC-721 name, symbol, and auto-mint start tokenId.
      * @param extraInformationAttributes_ TokenId, terms, information metadata.
@@ -110,7 +117,7 @@ abstract contract CMTATBaseERC721Common is
     }
 
     /**
-     * @dev Initializes OpenZeppelin base contracts.
+     * @dev Initializes the OpenZeppelin inheritance tree for the ERC-721 deployment path.
      * @param ERC721Attributes_ ERC-721 name and symbol configuration.
      */
     function __CMTAT_openzeppelin_init_unchained(
@@ -123,12 +130,14 @@ abstract contract CMTATBaseERC721Common is
     }
 
     /**
-     * @dev Hook to initialize Pausable-related state in derived contracts.
+     * @dev Hook used by derived contracts to initialize pausable state when required.
      */
     function __CMTAT_pausable_init_unchained() internal virtual onlyInitializing {}
 
     /**
-     * @dev Initializes internal CMTAT modules (override in derived contracts).
+     * @dev Initializes internal CMTAT modules.
+     * Override this hook in derived contracts to wire additional internal modules such as
+     * rule-engine validation.
      * @param engines_ External engines (rule, snapshot, document).
      */
     function __CMTAT_internal_init_unchained(
@@ -138,7 +147,7 @@ abstract contract CMTATBaseERC721Common is
     }
 
     /**
-     * @dev Initializes wrapper modules and default metadata engines.
+     * @dev Initializes wrapper modules and default metadata engines for the ERC-721 stack.
      * @param admin Address of the admin of contract (access control).
      * @param ERC721Attributes_ ERC-721 name, symbol, and auto-mint start tokenId.
      * @param extraInformationAttributes_ TokenId, terms, information metadata.
@@ -168,7 +177,8 @@ abstract contract CMTATBaseERC721Common is
 
     /**
      * @notice Mints a new token using an auto-generated tokenId.
-     * @dev TokenIds are sequential and start at `ERC721Attributes_.startTokenId`.
+     * @dev TokenIds are sequential and start at the `startTokenId` configured during
+     * initialization.
      * @param to Recipient of the minted token.
      * @return tokenId The minted tokenId.
      * @custom:access-control
@@ -181,6 +191,7 @@ abstract contract CMTATBaseERC721Common is
 
     /**
      * @notice Mints multiple tokens using auto-generated tokenIds.
+     * @dev TokenIds are allocated in order and returned in the same order as `recipients`.
      * @param recipients List of recipients.
      * @return tokenIds The minted tokenIds in the same order as `recipients`.
      * @custom:access-control
@@ -204,7 +215,8 @@ abstract contract CMTATBaseERC721Common is
 
     /**
      * @notice Transfers multiple ERC-721 tokens in a single call.
-     * @dev Uses {transferFrom} for each tokenId so approvals and hooks are respected.
+     * @dev Uses {transferFrom} for each tokenId so approval checks, transfer restrictions,
+     * and receiver hooks all run exactly as they do for individual transfers.
      * @param from Current owner of the tokens.
      * @param recipients List of recipients for each tokenId.
      * @param tokenIds TokenIds to transfer.
@@ -227,7 +239,9 @@ abstract contract CMTATBaseERC721Common is
     //////////////////////////////////////////////////////////////*/
 
     /**
-     * @notice Transfers a token with validation checks.
+     * @notice Transfers a token with compliance validation.
+     * @dev The transfer is validated through {_checkTransferred} before the underlying
+     * ERC-721 transfer is executed.
      * @param from Current owner of the token.
      * @param to Recipient of the token.
      * @param tokenId TokenId to transfer.
@@ -238,7 +252,9 @@ abstract contract CMTATBaseERC721Common is
     }
 
     /**
-     * @notice Safely transfers a token with validation checks.
+     * @notice Safely transfers a token with compliance validation.
+     * @dev The transfer is validated through {_checkTransferred} before the underlying
+     * ERC-721 safe transfer is executed.
      * @param from Current owner of the token.
      * @param to Recipient of the token.
      * @param tokenId TokenId to transfer.
@@ -250,8 +266,9 @@ abstract contract CMTATBaseERC721Common is
     }
 
     /**
-     * @notice Returns the total number of minted tokens minus burned tokens.
-     * @dev Non-standard ERC-721 helper used for snapshot integration.
+     * @notice Returns the current circulating NFT supply.
+     * @dev This helper tracks total minted tokens minus burned tokens. It is separate from
+     * enumerable extensions and is used by the snapshot integration.
      */
     function totalSupply() public view returns (uint256) {
         ERC721SupplyStorage storage $ = _getERC721SupplyStorage();
@@ -259,10 +276,14 @@ abstract contract CMTATBaseERC721Common is
     }
 
     /**
-     * @inheritdoc AccessControlUpgradeable
-     * @dev 
-     * We can not use type(IERC5679).interfaceId instead of 0xd0017968
-     * because IERC5679 inherits from two interfaces (IERC5679Burn and Mint)
+     * @notice Returns whether the contract implements an interface.
+     * @dev Includes support for:
+     * - the combined IERC5679 mint/burn interface id (`0xd0017968`)
+     * - {IERC721Batch}
+     * - inherited ERC-721 and access-control interfaces
+     *
+     * The hard-coded IERC5679 id is used because the interface is split across mint and
+     * burn sub-interfaces, so `type(IERC5679).interfaceId` is not directly available here.
      */
     function supportsInterface(bytes4 interfaceId)
         public
@@ -284,6 +305,8 @@ abstract contract CMTATBaseERC721Common is
 
     /**
      * @dev Validation hook invoked before transfers, mints, and burns.
+     * Derived contracts use this to plug in compliance engines without changing the ERC-721
+     * transfer surface.
      * @param spender Operator initiating the transfer.
      * @param from Token owner (zero address for mints).
      * @param to Token recipient (zero address for burns).
@@ -292,7 +315,8 @@ abstract contract CMTATBaseERC721Common is
     function _checkTransferred(address spender, address from, address to, uint256 tokenId) internal virtual;
 
     /**
-     * @dev Snapshot hook + total supply tracking.
+     * @dev Applies the ERC-721 state update, tracks supply changes, and mirrors the
+     * movement to the snapshot engine using pre-update balances and supply.
      * @param to Recipient of the token (zero address for burns).
      * @param tokenId TokenId being updated.
      * @param auth Address that initiated the update.
@@ -336,6 +360,8 @@ abstract contract CMTATBaseERC721Common is
     /* ==== Mint and Burn Operations ==== */
     /**
      * @dev Mints with validation and auto-id synchronization.
+     * The next auto-generated tokenId is advanced when manual minting uses a tokenId that
+     * would otherwise collide with future auto-mints.
      * @param to Recipient of the minted token.
      * @param tokenId TokenId to mint.
      */
@@ -350,7 +376,9 @@ abstract contract CMTATBaseERC721Common is
     }
 
     /**
-     * @dev Burns with validation and ownership checks.
+     * @dev Burns with validation and explicit ownership checks.
+     * This extra owner check preserves the batch burn contract by ensuring the provided
+     * owner matches the current owner before the burn proceeds.
      * @param owner Expected current owner of the token.
      * @param tokenId TokenId to burn.
      */
@@ -366,16 +394,16 @@ abstract contract CMTATBaseERC721Common is
     }
 
     /* ==== Access Control Functions ==== */
-    /// @dev Enforces {MINTER_ROLE} for minting.
+    /// @dev Enforces {MINTER_ROLE} for minting operations.
     function _authorizeMint() internal virtual override(ERC721MintModule) onlyRole(MINTER_ROLE) {}
-    /// @dev Enforces {BURNER_ROLE} for burning.
+    /// @dev Enforces {BURNER_ROLE} for burning operations.
     function _authorizeBurn() internal virtual override(ERC721BurnModule) onlyRole(BURNER_ROLE) {}
 
-    /// @dev Enforces {DOCUMENT_ROLE} for document management.
+    /// @dev Enforces {DOCUMENT_ROLE} for document engine management.
     function _authorizeDocumentManagement() internal virtual override(DocumentEngineModule) onlyRole(DOCUMENT_ROLE) {}
-    /// @dev Enforces {EXTRA_INFORMATION_ROLE} for extra information management.
+    /// @dev Enforces {EXTRA_INFORMATION_ROLE} for extra metadata management.
     function _authorizeExtraInfoManagement() internal virtual override(ExtraInformationModule) onlyRole(EXTRA_INFORMATION_ROLE) {}
-    /// @dev Enforces {SNAPSHOOTER_ROLE} for snapshot management.
+    /// @dev Enforces {SNAPSHOOTER_ROLE} for snapshot engine management.
     function _authorizeSnapshots() internal virtual override(SnapshotEngineModule) onlyRole(SNAPSHOOTER_ROLE) {}
 
     /* ============ ERC-7201 ============ */

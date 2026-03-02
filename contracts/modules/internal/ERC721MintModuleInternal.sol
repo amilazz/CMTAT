@@ -7,12 +7,14 @@ import {ERC721Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC72
 
 /**
  * @title ERC721MintModuleInternal
- * @dev Internal helpers for ERC-721 mint operations, including batch minting.
+ * @notice Internal mint helpers for the ERC-721 deployment path.
+ * @dev This layer centralizes batch mint validation and exposes a hookable mint primitive
+ * so higher layers can add compliance checks before minting.
  */
 abstract contract ERC721MintModuleInternal is ERC721Upgradeable {
-    /// @notice Reverts when the recipients array is empty.
+    /// @notice Reverts when the recipients array is empty during batch minting.
     error CMTAT_MintModule_EmptyRecipients();
-    /// @notice Reverts when recipients and tokenIds arrays have mismatched lengths.
+    /// @notice Reverts when recipients and tokenIds arrays have mismatched lengths during batch minting.
     error CMTAT_MintModule_RecipientsTokenIdsLengthMismatch();
 
     /*//////////////////////////////////////////////////////////////
@@ -20,6 +22,7 @@ abstract contract ERC721MintModuleInternal is ERC721Upgradeable {
     //////////////////////////////////////////////////////////////*/
     /**
      * @dev Mints multiple ERC-721 tokens.
+     * Both arrays must have the same non-zero length.
      * @param recipients The list of recipients.
      * @param tokenIds The list of tokenIds to mint.
      */
@@ -32,7 +35,8 @@ abstract contract ERC721MintModuleInternal is ERC721Upgradeable {
     }
 
     /**
-     * @dev Hook for minting. Can be overridden to add validation or side effects.
+     * @dev Hook for minting. Override this to add validation or side effects before
+     * the underlying ERC-721 mint is executed.
      * @param to Recipient of the minted token.
      * @param tokenId TokenId to mint.
      */

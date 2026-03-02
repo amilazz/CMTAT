@@ -8,6 +8,8 @@ import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Ini
 /**
  * @title ERC721AutoIdModule
  * @notice Provides sequential tokenId generation for ERC-721 deployments.
+ * @dev This module tracks the next auto-generated tokenId in ERC-7201 storage so the
+ * auto-mint sequence remains stable across upgrades.
  */
 abstract contract ERC721AutoIdModule is Initializable {
     /* ============ Events ============ */
@@ -31,6 +33,7 @@ abstract contract ERC721AutoIdModule is Initializable {
     //////////////////////////////////////////////////////////////*/
     /**
      * @notice Initializes the auto-id state.
+     * @dev The configured value becomes the first tokenId returned by {mintAuto}.
      * @param startTokenId The first tokenId to use for auto-minting.
      */
     function __ERC721AutoIdModule_init_unchained(uint256 startTokenId)
@@ -47,6 +50,7 @@ abstract contract ERC721AutoIdModule is Initializable {
     //////////////////////////////////////////////////////////////*/
     /**
      * @notice Returns the next auto-generated tokenId.
+     * @dev This function is read-only and does not consume the value.
      * @return tokenId_ The next tokenId that will be minted via auto-id functions.
      */
     function nextTokenId() public view returns (uint256 tokenId_) {
@@ -70,6 +74,8 @@ abstract contract ERC721AutoIdModule is Initializable {
 
     /**
      * @dev Ensures the next tokenId is strictly greater than the minted tokenId.
+     * Manual minting can skip ahead in the sequence; this hook prevents a later auto-mint
+     * from reusing an already-issued tokenId.
      * @param mintedTokenId The tokenId just minted manually.
      */
     function _syncNextTokenId(uint256 mintedTokenId) internal {

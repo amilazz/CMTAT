@@ -2,7 +2,10 @@
 
 ## ERC721TransferModule
 
-_Batch transfer helper for ERC-721 tokens._
+Batch transfer helper for ERC-721 tokens.
+
+_This helper reuses {transferFrom} for each tokenId so derived contracts keep all
+single-transfer checks and side effects during batch movement._
 
 ### CMTAT_TransferModule_EmptyRecipients
 
@@ -10,7 +13,7 @@ _Batch transfer helper for ERC-721 tokens._
 error CMTAT_TransferModule_EmptyRecipients()
 ```
 
-Reverts when the recipients array is empty.
+Reverts when the recipients array is empty during batch transfer.
 
 ### CMTAT_TransferModule_RecipientsTokenIdsLengthMismatch
 
@@ -18,7 +21,7 @@ Reverts when the recipients array is empty.
 error CMTAT_TransferModule_RecipientsTokenIdsLengthMismatch()
 ```
 
-Reverts when recipients and tokenIds arrays have mismatched lengths.
+Reverts when recipients and tokenIds arrays have mismatched lengths during batch transfer.
 
 ### batchTransferFrom
 
@@ -28,7 +31,9 @@ function batchTransferFrom(address from, address[] recipients, uint256[] tokenId
 
 Transfers multiple ERC-721 tokens in a single call.
 
-_Uses {transferFrom} for each tokenId so approvals and hooks are respected._
+_`recipients` and `tokenIds` must have the same non-zero length. The helper uses
+{transferFrom} for each tokenId so approval checks, transfer restrictions, and hooks
+remain identical to single transfers._
 
 #### Parameters
 

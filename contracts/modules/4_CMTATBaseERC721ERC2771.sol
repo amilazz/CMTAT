@@ -8,15 +8,19 @@ import {CMTATBaseERC721} from "./1_CMTATBaseERC721.sol";
 import {ERC2771Module, ERC2771ContextUpgradeable} from "./wrapper/options/ERC2771Module.sol";
 
 /**
- * @title Extend CMTAT ERC721 base with ERC2771 support
+ * @title CMTATBaseERC721ERC2771
+ * @notice Adds ERC-2771 meta-transaction support to the ERC-721 deployment path.
+ * @dev This layer resolves the context overrides required when combining the CMTAT ERC-721
+ * stack with OpenZeppelin's trusted-forwarder context.
  */
 abstract contract CMTATBaseERC721ERC2771 is CMTATBaseERC721, ERC2771Module {
     /*//////////////////////////////////////////////////////////////
                             ERC2771 MODULE
     //////////////////////////////////////////////////////////////*/
     /**
-     * @notice Returns the sender for ERC2771 meta-transactions.
-     * @dev This override is only required when using ERC2771Module.
+     * @notice Returns the effective sender for the current call.
+     * @dev When the trusted forwarder is used, this resolves the original signer instead of
+     * the forwarder address.
      */
     function _msgSender()
         internal
@@ -29,8 +33,8 @@ abstract contract CMTATBaseERC721ERC2771 is CMTATBaseERC721, ERC2771Module {
     }
 
     /**
-     * @notice Returns the ERC2771 context suffix length.
-     * @dev This override is only required when using ERC2771Module.
+     * @notice Returns the calldata suffix length reserved for ERC-2771 context.
+     * @dev This is used by OpenZeppelin's ERC-2771 machinery to strip appended sender data.
      */
     function _contextSuffixLength()
         internal
@@ -43,8 +47,9 @@ abstract contract CMTATBaseERC721ERC2771 is CMTATBaseERC721, ERC2771Module {
     }
 
     /**
-     * @notice Returns the calldata excluding the ERC2771 context suffix.
-     * @dev This override is only required when using ERC2771Module.
+     * @notice Returns calldata without the ERC-2771 context suffix.
+     * @dev When forwarded calls are used, the appended sender bytes are excluded from the
+     * application-visible calldata.
      */
     function _msgData()
         internal

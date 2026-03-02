@@ -11,7 +11,9 @@ import {IERC5679Burn} from "../../../interfaces/technical/IERC5679.sol";
 
 /**
  * @title ERC721BurnModule
- * @dev Burning functions for ERC-721 tokens, including batch burning.
+ * @notice Public burn surface for the CMTAT ERC-721 flow.
+ * @dev Exposes single and batch burn operations while delegating authorization and
+ * ownership validation details to derived contracts.
  */
 abstract contract ERC721BurnModule is ERC721BurnModuleInternal, IERC5679Burn, IERC721Batch {
     /* ============ State Variables ============ */
@@ -30,6 +32,7 @@ abstract contract ERC721BurnModule is ERC721BurnModuleInternal, IERC5679Burn, IE
     //////////////////////////////////////////////////////////////*/
     /**
      * @notice Burns a token by tokenId.
+     * @dev The current owner is looked up before the burn hook is executed.
      * @param tokenId The tokenId to burn.
      * @custom:access-control
      * - the caller must have the `BURNER_ROLE`.
@@ -55,6 +58,7 @@ abstract contract ERC721BurnModule is ERC721BurnModuleInternal, IERC5679Burn, IE
 
     /**
      * @notice Burns multiple tokens in a single call.
+     * @dev `owners` and `tokenIds` must have the same non-zero length.
      * @param owners Owners of the tokens to burn.
      * @param tokenIds TokenIds to burn.
      * @param data Optional data emitted with the {BatchBurn} event.

@@ -11,7 +11,9 @@ import {IERC5679Mint} from "../../../interfaces/technical/IERC5679.sol";
 
 /**
  * @title ERC721MintModule
- * @dev Minting functions for ERC-721 tokens, including batch minting.
+ * @notice Public minting surface for the CMTAT ERC-721 flow.
+ * @dev Exposes single and batch mint operations while delegating authorization and
+ * low-level mint semantics to derived contracts.
  */
 abstract contract ERC721MintModule is ERC721MintModuleInternal, IERC5679Mint, IERC721Batch {
     /* ============ State Variables ============ */
@@ -30,6 +32,8 @@ abstract contract ERC721MintModule is ERC721MintModuleInternal, IERC5679Mint, IE
     //////////////////////////////////////////////////////////////*/
     /**
      * @notice Mints a token with a caller-specified tokenId.
+     * @dev This is the direct minting path for deployments that want externally supplied
+     * tokenIds instead of auto-generated ones.
      * @param to Recipient of the new token.
      * @param tokenId Unique tokenId to mint.
      * @custom:access-control
@@ -56,6 +60,7 @@ abstract contract ERC721MintModule is ERC721MintModuleInternal, IERC5679Mint, IE
 
     /**
      * @notice Mints multiple tokens in a single call.
+     * @dev `recipients` and `tokenIds` must have the same non-zero length.
      * @param recipients Recipients of the new tokens.
      * @param tokenIds TokenIds to mint.
      * @custom:access-control

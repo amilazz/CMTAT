@@ -5,7 +5,9 @@ pragma solidity ^0.8.20;
 /**
  * @title IERC721Batch
  * @notice Batch operations for ERC-721 style tokens.
- * @dev This interface is specific to the CMTAT ERC-721 deployment.
+ * @dev This interface is specific to the CMTAT ERC-721 deployment path. Each batch
+ * function preserves the semantics of the corresponding single-token operation while
+ * reducing transaction overhead.
  */
 interface IERC721Batch {
     /**
@@ -36,6 +38,7 @@ interface IERC721Batch {
 
     /**
      * @notice Mints multiple ERC-721 tokens in a single transaction.
+     * @dev `recipients` and `tokenIds` are expected to have the same non-zero length.
      * @param recipients The list of recipients.
      * @param tokenIds The list of tokenIds to mint.
      */
@@ -43,6 +46,7 @@ interface IERC721Batch {
 
     /**
      * @notice Burns multiple ERC-721 tokens in a single transaction.
+     * @dev `owners` and `tokenIds` are expected to have the same non-zero length.
      * @param owners The list of owners expected to own each tokenId.
      * @param tokenIds The list of tokenIds to burn.
      * @param data Optional metadata associated with the burn batch.
@@ -51,6 +55,7 @@ interface IERC721Batch {
 
     /**
      * @notice Transfers multiple ERC-721 tokens in a single transaction.
+     * @dev `recipients` and `tokenIds` are expected to have the same non-zero length.
      * @param from The address that owns the tokens.
      * @param recipients The list of recipients.
      * @param tokenIds The list of tokenIds to transfer.

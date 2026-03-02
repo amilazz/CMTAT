@@ -2,7 +2,11 @@
 
 ## CMTATBaseERC721Common
 
-_CMTAT ERC-721 base with rule-engine validation and snapshot support._
+Shared ERC-721 foundation for CMTAT deployments.
+
+_This base composes minting, burning, auto-generated tokenIds, document metadata,
+snapshot integration, and access control. Compliance policy is intentionally left to
+derived contracts through the {_checkTransferred} hook._
 
 ### CMTAT_TransferModule_EmptyRecipients
 
@@ -10,7 +14,7 @@ _CMTAT ERC-721 base with rule-engine validation and snapshot support._
 error CMTAT_TransferModule_EmptyRecipients()
 ```
 
-Reverts when the recipients array is empty.
+Reverts when the recipients array is empty during batch transfer.
 
 ### CMTAT_TransferModule_RecipientsTokenIdsLengthMismatch
 
@@ -18,7 +22,7 @@ Reverts when the recipients array is empty.
 error CMTAT_TransferModule_RecipientsTokenIdsLengthMismatch()
 ```
 
-Reverts when recipients and tokenIds arrays have mismatched lengths.
+Reverts when recipients and tokenIds arrays have mismatched lengths during batch transfer.
 
 ### ERC721SupplyStorage
 
@@ -36,9 +40,10 @@ struct ERC721SupplyStorage {
 function initialize(address admin, struct ICMTATConstructor.ERC721Attributes ERC721Attributes_, struct ICMTATConstructor.ExtraInformationAttributes extraInformationAttributes_, struct ICMTATConstructor.Engine engines_) public virtual
 ```
 
-Initializes the proxy contract.
+Initializes the ERC-721 CMTAT instance.
 
-_The call will revert if the contract was deployed without a proxy._
+_This entrypoint is called by proxies during deployment and by the standalone
+constructor during direct deployments._
 
 #### Parameters
 
@@ -55,7 +60,9 @@ _The call will revert if the contract was deployed without a proxy._
 function __CMTAT_init(address admin, struct ICMTATConstructor.ERC721Attributes ERC721Attributes_, struct ICMTATConstructor.ExtraInformationAttributes extraInformationAttributes_, struct ICMTATConstructor.Engine engines_) internal virtual
 ```
 
-_Calls the different initialize functions from the different modules._
+_Executes the full initialization sequence for the composed ERC-721 stack.
+The sequence is split into OpenZeppelin state, internal validation hooks, and
+wrapper modules so derived contracts can override each stage cleanly._
 
 #### Parameters
 
@@ -72,7 +79,7 @@ _Calls the different initialize functions from the different modules._
 function __CMTAT_openzeppelin_init_unchained(struct ICMTATConstructor.ERC721Attributes ERC721Attributes_) internal virtual
 ```
 
-_Initializes OpenZeppelin base contracts._
+_Initializes the OpenZeppelin inheritance tree for the ERC-721 deployment path._
 
 #### Parameters
 
@@ -86,7 +93,7 @@ _Initializes OpenZeppelin base contracts._
 function __CMTAT_pausable_init_unchained() internal virtual
 ```
 
-_Hook to initialize Pausable-related state in derived contracts._
+_Hook used by derived contracts to initialize pausable state when required._
 
 ### __CMTAT_internal_init_unchained
 
@@ -94,7 +101,9 @@ _Hook to initialize Pausable-related state in derived contracts._
 function __CMTAT_internal_init_unchained(struct ICMTATConstructor.Engine engines_) internal virtual
 ```
 
-_Initializes internal CMTAT modules (override in derived contracts)._
+_Initializes internal CMTAT modules.
+Override this hook in derived contracts to wire additional internal modules such as
+rule-engine validation._
 
 #### Parameters
 
@@ -108,7 +117,7 @@ _Initializes internal CMTAT modules (override in derived contracts)._
 function __CMTAT_modules_init_unchained(address admin, struct ICMTATConstructor.ERC721Attributes ERC721Attributes_, struct ICMTATConstructor.ExtraInformationAttributes extraInformationAttributes_, struct ICMTATConstructor.Engine engines_) internal virtual
 ```
 
-_Initializes wrapper modules and default metadata engines._
+_Initializes wrapper modules and default metadata engines for the ERC-721 stack._
 
 #### Parameters
 
@@ -127,7 +136,8 @@ function mintAuto(address to) public virtual returns (uint256 tokenId)
 
 Mints a new token using an auto-generated tokenId.
 
-_TokenIds are sequential and start at `ERC721Attributes_.startTokenId`._
+_TokenIds are sequential and start at the `startTokenId` configured during
+initialization._
 
 #### Parameters
 
@@ -149,6 +159,8 @@ function batchMintAuto(address[] recipients) public virtual returns (uint256[] t
 
 Mints multiple tokens using auto-generated tokenIds.
 
+_TokenIds are allocated in order and returned in the same order as `recipients`._
+
 #### Parameters
 
 | Name | Type | Description |
@@ -169,7 +181,8 @@ function batchTransferFrom(address from, address[] recipients, uint256[] tokenId
 
 Transfers multiple ERC-721 tokens in a single call.
 
-_Uses {transferFrom} for each tokenId so approvals and hooks are respected._
+_Uses {transferFrom} for each tokenId so approval checks, transfer restrictions,
+and receiver hooks all run exactly as they do for individual transfers._
 
 #### Parameters
 
@@ -185,7 +198,10 @@ _Uses {transferFrom} for each tokenId so approvals and hooks are respected._
 function transferFrom(address from, address to, uint256 tokenId) public virtual
 ```
 
-Transfers a token with validation checks.
+Transfers a token with compliance validation.
+
+_The transfer is validated through {_checkTransferred} before the underlying
+ERC-721 transfer is executed._
 
 #### Parameters
 
@@ -201,7 +217,10 @@ Transfers a token with validation checks.
 function safeTransferFrom(address from, address to, uint256 tokenId, bytes data) public virtual
 ```
 
-Safely transfers a token with validation checks.
+Safely transfers a token with compliance validation.
+
+_The transfer is validated through {_checkTransferred} before the underlying
+ERC-721 safe transfer is executed._
 
 #### Parameters
 
@@ -218,9 +237,10 @@ Safely transfers a token with validation checks.
 function totalSupply() public view returns (uint256)
 ```
 
-Returns the total number of minted tokens minus burned tokens.
+Returns the current circulating NFT supply.
 
-_Non-standard ERC-721 helper used for snapshot integration._
+_This helper tracks total minted tokens minus burned tokens. It is separate from
+enumerable extensions and is used by the snapshot integration._
 
 ### supportsInterface
 
@@ -228,8 +248,15 @@ _Non-standard ERC-721 helper used for snapshot integration._
 function supportsInterface(bytes4 interfaceId) public view virtual returns (bool)
 ```
 
-_We can not use type(IERC5679).interfaceId instead of 0xd0017968
-because IERC5679 inherits from two interfaces (IERC5679Burn and Mint)_
+Returns whether the contract implements an interface.
+
+_Includes support for:
+- the combined IERC5679 mint/burn interface id (`0xd0017968`)
+- {IERC721Batch}
+- inherited ERC-721 and access-control interfaces
+
+The hard-coded IERC5679 id is used because the interface is split across mint and
+burn sub-interfaces, so `type(IERC5679).interfaceId` is not directly available here._
 
 ### _checkTransferred
 
@@ -237,7 +264,9 @@ because IERC5679 inherits from two interfaces (IERC5679Burn and Mint)_
 function _checkTransferred(address spender, address from, address to, uint256 tokenId) internal virtual
 ```
 
-_Validation hook invoked before transfers, mints, and burns._
+_Validation hook invoked before transfers, mints, and burns.
+Derived contracts use this to plug in compliance engines without changing the ERC-721
+transfer surface._
 
 #### Parameters
 
@@ -254,7 +283,8 @@ _Validation hook invoked before transfers, mints, and burns._
 function _update(address to, uint256 tokenId, address auth) internal virtual returns (address)
 ```
 
-_Snapshot hook + total supply tracking._
+_Applies the ERC-721 state update, tracks supply changes, and mirrors the
+movement to the snapshot engine using pre-update balances and supply._
 
 #### Parameters
 
@@ -276,7 +306,9 @@ _Snapshot hook + total supply tracking._
 function _mintOverride(address to, uint256 tokenId) internal virtual
 ```
 
-_Mints with validation and auto-id synchronization._
+_Mints with validation and auto-id synchronization.
+The next auto-generated tokenId is advanced when manual minting uses a tokenId that
+would otherwise collide with future auto-mints._
 
 #### Parameters
 
@@ -291,7 +323,9 @@ _Mints with validation and auto-id synchronization._
 function _burnOverride(address owner, uint256 tokenId) internal virtual
 ```
 
-_Burns with validation and ownership checks._
+_Burns with validation and explicit ownership checks.
+This extra owner check preserves the batch burn contract by ensuring the provided
+owner matches the current owner before the burn proceeds._
 
 #### Parameters
 
@@ -306,7 +340,7 @@ _Burns with validation and ownership checks._
 function _authorizeMint() internal virtual
 ```
 
-_Enforces {MINTER_ROLE} for minting._
+_Enforces {MINTER_ROLE} for minting operations._
 
 ### _authorizeBurn
 
@@ -314,7 +348,7 @@ _Enforces {MINTER_ROLE} for minting._
 function _authorizeBurn() internal virtual
 ```
 
-_Enforces {BURNER_ROLE} for burning._
+_Enforces {BURNER_ROLE} for burning operations._
 
 ### _authorizeDocumentManagement
 
@@ -322,7 +356,7 @@ _Enforces {BURNER_ROLE} for burning._
 function _authorizeDocumentManagement() internal virtual
 ```
 
-_Enforces {DOCUMENT_ROLE} for document management._
+_Enforces {DOCUMENT_ROLE} for document engine management._
 
 ### _authorizeExtraInfoManagement
 
@@ -330,7 +364,7 @@ _Enforces {DOCUMENT_ROLE} for document management._
 function _authorizeExtraInfoManagement() internal virtual
 ```
 
-_Enforces {EXTRA_INFORMATION_ROLE} for extra information management._
+_Enforces {EXTRA_INFORMATION_ROLE} for extra metadata management._
 
 ### _authorizeSnapshots
 
@@ -338,5 +372,5 @@ _Enforces {EXTRA_INFORMATION_ROLE} for extra information management._
 function _authorizeSnapshots() internal virtual
 ```
 
-_Enforces {SNAPSHOOTER_ROLE} for snapshot management._
+_Enforces {SNAPSHOOTER_ROLE} for snapshot engine management._
 

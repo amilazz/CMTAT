@@ -475,12 +475,12 @@ function AllowlistModuleCommon () {
         .connect(this.admin)
         .setAddressAllowlist(this.address2, true, reasonFreeze)
 
-      this.cmtat
+      await this.cmtat
         .connect(this.admin)
         .batchMint(TOKEN_HOLDER, TOKEN_BY_HOLDERS_TO_BURN)
 
       // Act
-      this.cmtat
+      await this.cmtat
         .connect(this.admin)
         .batchBurn(TOKEN_HOLDER, TOKEN_BY_HOLDERS_TO_BURN)
     })
@@ -498,7 +498,7 @@ function AllowlistModuleCommon () {
         .connect(this.admin)
         .setAddressAllowlist(this.address2, true, reasonFreeze)
 
-      this.cmtat
+      await this.cmtat
         .connect(this.admin)
         .batchMint(TOKEN_HOLDER, TOKEN_BY_HOLDERS_TO_BURN)
 

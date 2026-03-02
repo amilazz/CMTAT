@@ -2,7 +2,10 @@
 
 ## ERC721MintModuleInternal
 
-_Internal helpers for ERC-721 mint operations, including batch minting._
+Internal mint helpers for the ERC-721 deployment path.
+
+_This layer centralizes batch mint validation and exposes a hookable mint primitive
+so higher layers can add compliance checks before minting._
 
 ### CMTAT_MintModule_EmptyRecipients
 
@@ -10,7 +13,7 @@ _Internal helpers for ERC-721 mint operations, including batch minting._
 error CMTAT_MintModule_EmptyRecipients()
 ```
 
-Reverts when the recipients array is empty.
+Reverts when the recipients array is empty during batch minting.
 
 ### CMTAT_MintModule_RecipientsTokenIdsLengthMismatch
 
@@ -18,7 +21,7 @@ Reverts when the recipients array is empty.
 error CMTAT_MintModule_RecipientsTokenIdsLengthMismatch()
 ```
 
-Reverts when recipients and tokenIds arrays have mismatched lengths.
+Reverts when recipients and tokenIds arrays have mismatched lengths during batch minting.
 
 ### _batchMint
 
@@ -26,7 +29,8 @@ Reverts when recipients and tokenIds arrays have mismatched lengths.
 function _batchMint(address[] recipients, uint256[] tokenIds) internal virtual
 ```
 
-_Mints multiple ERC-721 tokens._
+_Mints multiple ERC-721 tokens.
+Both arrays must have the same non-zero length._
 
 #### Parameters
 
@@ -41,7 +45,8 @@ _Mints multiple ERC-721 tokens._
 function _mintOverride(address to, uint256 tokenId) internal virtual
 ```
 
-_Hook for minting. Can be overridden to add validation or side effects._
+_Hook for minting. Override this to add validation or side effects before
+the underlying ERC-721 mint is executed._
 
 #### Parameters
 

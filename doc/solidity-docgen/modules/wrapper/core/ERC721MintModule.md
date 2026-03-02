@@ -2,7 +2,10 @@
 
 ## ERC721MintModule
 
-_Minting functions for ERC-721 tokens, including batch minting._
+Public minting surface for the CMTAT ERC-721 flow.
+
+_Exposes single and batch mint operations while delegating authorization and
+low-level mint semantics to derived contracts._
 
 ### MINTER_ROLE
 
@@ -27,6 +30,9 @@ function mint(address to, uint256 tokenId) public virtual
 ```
 
 Mints a token with a caller-specified tokenId.
+
+_This is the direct minting path for deployments that want externally supplied
+tokenIds instead of auto-generated ones._
 
 #### Parameters
 
@@ -60,6 +66,8 @@ function batchMint(address[] recipients, uint256[] tokenIds) public virtual
 ```
 
 Mints multiple tokens in a single call.
+
+_`recipients` and `tokenIds` must have the same non-zero length._
 
 #### Parameters
 

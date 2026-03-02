@@ -2,7 +2,10 @@
 
 ## ERC721BurnModuleInternal
 
-_Internal helpers for ERC-721 burn operations, including batch burning._
+Internal burn helpers for the ERC-721 deployment path.
+
+_This layer centralizes batch burn validation and exposes a hookable burn primitive
+so higher layers can add ownership and compliance checks before burning._
 
 ### CMTAT_BurnModule_EmptyOwners
 
@@ -10,7 +13,7 @@ _Internal helpers for ERC-721 burn operations, including batch burning._
 error CMTAT_BurnModule_EmptyOwners()
 ```
 
-Reverts when the owners array is empty.
+Reverts when the owners array is empty during batch burning.
 
 ### CMTAT_BurnModule_OwnersTokenIdsLengthMismatch
 
@@ -18,7 +21,7 @@ Reverts when the owners array is empty.
 error CMTAT_BurnModule_OwnersTokenIdsLengthMismatch()
 ```
 
-Reverts when owners and tokenIds arrays have mismatched lengths.
+Reverts when owners and tokenIds arrays have mismatched lengths during batch burning.
 
 ### _batchBurn
 
@@ -26,7 +29,8 @@ Reverts when owners and tokenIds arrays have mismatched lengths.
 function _batchBurn(address[] owners, uint256[] tokenIds) internal virtual
 ```
 
-_Burns multiple ERC-721 tokens._
+_Burns multiple ERC-721 tokens.
+Both arrays must have the same non-zero length._
 
 #### Parameters
 
@@ -41,7 +45,8 @@ _Burns multiple ERC-721 tokens._
 function _burnOverride(address owner, uint256 tokenId) internal virtual
 ```
 
-_Hook for burning. Can be overridden to add validation or side effects._
+_Hook for burning. Override this to add validation or side effects before
+the underlying ERC-721 burn is executed._
 
 #### Parameters
 
